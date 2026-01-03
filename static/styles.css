@@ -1,0 +1,89 @@
+:root {
+  --bg: #0b1220;
+  --card: #121b2f;
+  --text: #e7eefc;
+  --muted: #a8b4d6;
+  --ok: #4ade80;
+  --err: #fb7185;
+  --line: rgba(231, 238, 252, 0.12);
+  --btn: #2b59ff;
+  --btn2: #22304f;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: radial-gradient(1200px 800px at 20% 10%, #182449 0%, var(--bg) 55%);
+  color: var(--text);
+}
+
+.container { max-width: 960px; margin: 36px auto; padding: 0 16px; }
+h1 { margin: 0 0 6px; font-size: 28px; }
+p { margin: 0 0 16px; }
+
+.card {
+  background: color-mix(in oklab, var(--card), black 6%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.file-label input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: rgba(0,0,0,0.18);
+  color: var(--muted);
+}
+
+.actions { display: flex; gap: 10px; margin-top: 12px; }
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: white;
+  background: var(--btn);
+  cursor: pointer;
+  font-weight: 600;
+}
+button.secondary { background: var(--btn2); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.status { margin-top: 10px; min-height: 20px; }
+.muted { color: var(--muted); }
+.status.ok { color: var(--ok); }
+.status.err { color: var(--err); }
+
+.grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.preview {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(0,0,0,0.14);
+}
+.preview img {
+  width: 100%;
+  height: auto;
+  display: none;
+  border-radius: 10px;
+}
+
+.results {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(0,0,0,0.14);
+}
+.results h2 { margin: 6px 0 8px; font-size: 16px; }
+.top1 { padding: 10px; border-radius: 10px; background: rgba(255,255,255,0.06); }
+.top5 { margin: 10px 0 0; padding-left: 20px; }
+.top5 li { margin: 6px 0; color: var(--text); }
